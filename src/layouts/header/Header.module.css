@@ -1,0 +1,115 @@
+header{
+    width: 100%;
+    height: 10%;
+    background: white;
+    border-bottom: 1px solid blue;
+    position: fixed;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.heading{
+    width: 75%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.h1 {
+    color: #0b5fff; 
+    font-weight: 700;
+    margin: 0;
+    font-size: clamp(1.1rem, 1.6vw + 0.6rem, 2rem);
+    line-height: 1;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+
+a {
+    color: #0b5fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    transition: color 160ms ease, background-color 160ms ease, transform 120ms ease;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #ffffff;
+    background: linear-gradient(90deg, #ff6b6b, #ff9a6b);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+nav a.active {
+    background: linear-gradient(90deg, #ff6b6b, #ff9a6b);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 107, 107, 0.12);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 3px;
+    width: 0;
+    background: rgba(11, 95, 255, 0.15);
+    transition: width 220ms ease;
+    border-radius: 2px;
+}
+
+nav a:hover::after,
+nav a:focus::after{
+    width: 100%;
+}
+nav a.active::after{
+    width: 100%;
+}
+.icons{
+    display: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    .heading{
+    width: 99%;
+    }
+   .icons{
+    display: block;
+    gap: 20px;
+    align-items: center;
+   }
+   nav{
+    position: absolute;
+    flex-direction: column;
+    top: 5rem;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    z-index: 99;
+   }
+
+}
+
+@media (max-width: 1024){
+    
+}
+
+:global(body) {
+    padding-top: 64px; 
+}
+
